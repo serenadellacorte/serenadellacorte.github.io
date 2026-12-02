@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serena Della Corte</title>
+<meta name="description" content="Serena Della Corte, mathematician at Leiden University: Hamilton–Jacobi equations, viscosity solutions, large deviations for Markov processes, machine learning in finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant and quiet: a scholar's page, typography first
+   IDEA the bound cover and contents of a monograph: a coloured spine beside the printed page
+   PICTURE the portrait at the top of the deep blue column
+   COLOUR deep Delft blue column, white page, garnet for years and small marks, blue headings
+   TYPE Cormorant Garamond for the name and headings, Source Serif 4 for text
+   LAYOUT laptop: full-height blue column with portrait, name, contents, links; reading column right; phone: blue header band then one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#1c1e23,#e9e7e2);--mute:light-dark(#61666f,#a3a7ae);--rule:light-dark(#e3e5ea,#2a2d34);--ac:light-dark(#1f4a8a,#a9c2ea);--hd:light-dark(#1d3866,#c8d6f0);--gar:light-dark(#9b2c4c,#ee93ad);--side:light-dark(#1d3866,#14213c);--sink:#f4f2ed;--smute:#b9c5db;--sline:rgba(255,255,255,.18);--spark:#f0a8bd}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:40px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 "Source Serif 4",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:1.5px solid currentColor;outline-offset:3px;border-radius:2px}
+p{margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+
+.page{display:grid;grid-template-columns:minmax(300px,31vw) minmax(0,1fr)}
+
+/* blue column */
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--side);color:var(--sink);padding:64px clamp(28px,3.6vw,60px) 40px max(clamp(28px,3.6vw,60px),env(safe-area-inset-left,0px));display:flex;flex-direction:column}
+aside a{color:var(--sink)}
+.photo{display:block;width:164px;height:164px;border-radius:50%;object-fit:cover;margin-bottom:30px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 0 7px rgba(255,255,255,.07)}
+h1{font-size:54px;line-height:1;letter-spacing:-.015em;color:#fff}
+.role{margin-top:16px;color:var(--smute);font-size:16.5px;line-height:1.55}
+.role span{color:var(--sink)}
+.toc{list-style:none;margin:34px 0 0;padding:16px 0;border-top:1px solid var(--sline);border-bottom:1px solid var(--sline)}
+.toc a{display:flex;align-items:center;min-height:40px;font-size:17px}
+.toc a:hover{text-decoration:none;color:#fff}
+.toc a::before{content:"";width:14px;height:1px;background:var(--sline);margin-right:12px;transition:width .2s,background .2s}
+.toc a:hover::before,.toc a.on::before{width:28px;background:var(--spark)}
+.toc a.on{color:#fff}
+.prof{list-style:none;margin:20px 0 0;padding:0;font-size:15.5px}
+.prof li{line-height:2}
+.prof a{color:var(--smute)}
+.prof a:hover{color:#fff}
+.prof .cvl{color:var(--sink)}
+.dlmsg{margin-left:12px;font-size:15px;color:var(--mute)}
+.mail{margin-top:auto;padding-top:28px;font-size:15px;overflow-wrap:anywhere}
+.mail a{color:var(--spark)}
+
+/* reading column */
+main{padding:72px clamp(24px,6vw,104px) 0;max-width:920px}
+section+section{margin-top:96px}
+h2{font-size:42px;line-height:1.05;color:var(--hd);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.lead{font-size:21px;line-height:1.6}
+.lead+p{margin-top:18px;color:var(--mute)}
+
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+.res h3{font-size:25px;line-height:1.15;margin-bottom:8px;color:var(--hd)}
+.res p{font-size:16.5px;color:var(--mute)}
+.thesis{margin-top:40px;padding:18px 22px;border-left:2px solid var(--gar);background:color-mix(in srgb,var(--gar) 6%,transparent);font-size:16.5px;color:var(--mute)}
+.thesis i{color:var(--ink)}
+
+h4{font:italic 500 24px/1.2 "Cormorant Garamond",Garamond,Georgia,serif;margin:44px 0 4px;color:var(--gar)}
+h4:first-of-type{margin-top:0}
+ol{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pub:last-child{border-bottom:0}
+.yr{font:600 21px/1.4 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--gar);font-variant-numeric:oldstyle-nums}
+.ti{font-weight:600;font-size:17.5px;line-height:1.45;color:var(--ink)}
+.ti:hover{color:var(--ac)}
+.au{margin-top:3px;font-size:16px;color:var(--mute)}
+.au b{font-weight:600;color:var(--ink)}
+.ve{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:3px;font-size:16px;color:var(--mute)}
+.ve i{color:var(--ink)}
+.ve a{font-size:15px}
+.new{font:italic 600 17px "Cormorant Garamond",Garamond,Georgia,serif;color:var(--gar)}
+
+.cv{border-top:1px solid var(--rule)}
+.cv li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.cv .y{font:600 20px/1.45 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--gar);white-space:nowrap;font-variant-numeric:oldstyle-nums}
+.cv .w{font-weight:600}
+.cv .i{display:block;color:var(--mute);font-size:16px}
+.more{margin-top:22px;font-size:16.5px}
+.crs span{display:block}
+h2+.cv{border-top:0}
+.crs em{color:var(--mute)}
+#cv h4{margin-top:40px}
+#cv h4:first-of-type{margin-top:0}
+
+.con{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.con h3{font-size:22px;margin-bottom:6px;color:var(--hd)}
+.con p,.con li{font-size:16.5px}
+.con ul{list-style:none;margin:0;padding:0}
+.con li{overflow-wrap:anywhere}
+
+footer{margin:120px 0 0;padding:22px 0 48px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+
+@media(min-width:961px) and (max-height:940px){aside{padding-top:40px;padding-bottom:28px}.photo{width:120px;height:120px;margin-bottom:20px}h1{font-size:46px}.role{margin-top:12px}.toc{margin-top:22px;padding:8px 0}.toc a{min-height:34px}.prof{margin-top:12px}.prof li{line-height:1.8}.mail{padding-top:16px}}
+@media(max-width:960px){
+.page{grid-template-columns:minmax(0,1fr)}
+aside{position:static;height:auto;overflow:visible;padding:44px max(5vw,16px) 36px}
+.photo{width:120px;height:120px;margin-bottom:24px}
+h1{font-size:clamp(44px,9vw,56px)}
+.toc{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:26px;padding:4px 0}
+.toc a::before{display:none}
+.prof{display:flex;flex-wrap:wrap;gap:0 20px}
+.prof li{line-height:1;display:flex;align-items:center;min-height:40px}
+.mail{margin-top:8px;padding-top:0}
+main{padding:56px max(5vw,16px) 0;max-width:none}
+section+section{margin-top:72px}
+}
+@media(max-width:600px){
+body{font-size:16.5px}
+h2{font-size:35px}
+.lead{font-size:19px}
+.res,.con{grid-template-columns:minmax(0,1fr)}
+.pub,.cv li{grid-template-columns:minmax(0,1fr)}
+.yr,.cv .y{font-size:19px;line-height:1.2}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<aside>
+  <img class="photo" src="portrait.jpg" alt="Portrait of Serena Della Corte" width="164" height="164">
+  <h1>Serena<br>Della Corte</h1>
+  <p class="role"><span>Assistant Professor</span> (fixed-term)<br>Mathematical Institute<br>Leiden University</p>
+  <nav aria-label="Sections">
+    <ul class="toc">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#cv">Curriculum vitae</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <ul class="prof">
+    <li><a class="cvl" data-cv href="CV_Della_Corte.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a></li>
+    <li><a href="https://scholar.google.com/citations?user=4LOLM4kAAAAJ">Google Scholar</a></li>
+    <li><a href="https://arxiv.org/search/?query=serena+della+corte&amp;searchtype=all">arXiv</a></li>
+    <li><a href="https://research.tudelft.nl/en/persons/s-della-corte">TU Delft portal</a></li>
+    <li><a href="https://www.researchgate.net/profile/Serena-Della-Corte-2">ResearchGate</a></li>
+    <li><a href="https://www.linkedin.com/in/serena-dellacorte">LinkedIn</a></li>
+  </ul>
+  <p class="mail"><a href="mailto:s.della.corte@math.leidenuniv.nl">s.della.corte@math.leidenuniv.nl</a></p>
+</aside>
+
+<main>
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">I work between probability and the analysis of partial differential equations. Most of my research is about Hamilton–Jacobi equations, their viscosity solutions, and what they say about large deviations of Markov processes.</p>
+    <p>I am an assistant professor at the Mathematical Institute of Leiden University. Before that I was a postdoctoral researcher at TU Delft, working with A. Papapantoleon on machine-learning methods for stochastic decision problems in finance, and I did my PhD in the Applied Probability group at TU Delft with R. C. Kraaij.</p>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+    <div class="res">
+      <div>
+        <h3>Viscosity solutions</h3>
+        <p>Comparison principles and existence results for Hamilton–Jacobi equations whose Hamiltonians are discontinuous or unbounded, as they are in large deviations.</p>
+      </div>
+      <div>
+        <h3>Large deviations</h3>
+        <p>Path-space large deviations for Markov processes via Hamilton–Jacobi–Bellman equations: switching, homogenisation and queues with scheduled arrivals.</p>
+      </div>
+      <div>
+        <h3>Integro-differential equations</h3>
+        <p>Hamilton–Jacobi–Bellman and Isaacs equations with nonlocal operators, treated through couplings of operators and Lyapunov functions.</p>
+      </div>
+      <div>
+        <h3>Machine learning in finance</h3>
+        <p>Neural networks for option pricing and for the calibration of stochastic volatility models, and what drives their performance.</p>
+      </div>
+    </div>
+    <p class="thesis">PhD thesis: <a href="https://repository.tudelft.nl/record/uuid:e0bd7657-3d84-445d-a850-7726d1f71bbe"><i>From PDEs to Probability: Hamilton–Jacobi equations and Large Deviations</i></a>, TU Delft, 2025. Promotor F. H. J. Redig, copromotor R. C. Kraaij.</p>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <h4>Journal articles</h4>
+    <ol>
+      <li class="pub"><span class="yr">2026</span><div>
+        <a class="ti" href="https://doi.org/10.1080/1351847X.2026.2667910">Machine learning for option pricing: an empirical investigation of network architectures</a>
+        <p class="au"><b>S. Della Corte</b>, L. Van Mieghem, A. Papapantoleon, J. Papazoglou-Hennig</p>
+        <p class="ve"><i>The European Journal of Finance</i><a href="https://doi.org/10.1080/1351847X.2026.2667910">DOI</a><span class="new">new</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2026</span><div>
+        <a class="ti" href="https://doi.org/10.1016/j.matpur.2026.103872">A comparison principle based on couplings of partial integro-differential operators</a>
+        <p class="au"><b>S. Della Corte</b>, F. Fuchs, R. C. Kraaij, M. Nendel</p>
+        <p class="ve"><span><i>Journal de Mathématiques Pures et Appliquées</i> 210, 103872</span><a href="https://doi.org/10.1016/j.matpur.2026.103872">DOI</a><a href="https://arxiv.org/abs/2410.19566">arXiv</a><span class="new">new</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2024</span><div>
+        <a class="ti" href="https://www.sciencedirect.com/science/article/pii/S0304414924000073">Large deviations for Markov processes with switching and homogenisation via Hamilton–Jacobi–Bellman equations</a>
+        <p class="au"><b>S. Della Corte</b>, R. C. Kraaij</p>
+        <p class="ve"><span><i>Stochastic Processes and their Applications</i> 170, 104301</span><a href="https://www.sciencedirect.com/science/article/pii/S0304414924000073">Journal</a></p>
+      </div></li>
+      <li class="pub"><span class="yr">2024</span><div>
+        <a class="ti" href="http://siba-ese.unisalento.it/index.php/notemat/article/view/29058">Uniform Sobolev, interpolation and geometric Calderón–Zygmund inequalities for graph hypersurfaces</a>
+        <p class="au"><b>S. Della Corte</b>, A. Diana, C. Mantegazza</p>
+        <p class="ve"><span><i>Note di Matematica</i> 44(1), 53–83</span><a href="https://doi.org/10.1285/i15900932v44n1p53">DOI</a></p>
+      </div></li>
+      <li class="pub"><span class="yr">2022</span><div>
+        <a class="ti" href="https://www.aimspress.com/article/doi/10.3934/mine.2022054">Global existence and stability for the modified Mullins–Sekerka and surface diffusion flow</a>
+        <p class="au"><b>S. Della Corte</b>, A. Diana, C. Mantegazza</p>
+        <p class="ve"><i>Mathematics in Engineering</i><a href="https://doi.org/10.3934/mine.2022054">DOI</a></p>
+      </div></li>
+    </ol>
+
+    <h4>Preprints</h4>
+    <ol>
+      <li class="pub"><span class="yr">2026</span><div>
+        <a class="ti" href="https://arxiv.org/abs/2610.03076">Shapley-based structural analysis of neural calibration for stochastic volatility models</a>
+        <p class="au">S. Afzali, <b>S. Della Corte</b>, A. Papapantoleon</p>
+        <p class="ve"><span>arXiv:2610.03076</span><a href="https://arxiv.org/pdf/2610.03076">PDF</a><span class="new">new</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2026</span><div>
+        <a class="ti" href="https://arxiv.org/abs/2607.12666">Sample-path large deviations for scheduled arrival processes with unpunctuality</a>
+        <p class="au"><b>S. Della Corte</b>, M. Mandjes</p>
+        <p class="ve"><span>arXiv:2607.12666</span><a href="https://arxiv.org/pdf/2607.12666">PDF</a><span class="new">new</span></p>
+      </div></li>
+      <li class="pub"><span class="yr">2025</span><div>
+        <a class="ti" href="https://arxiv.org/abs/2512.04005">A strict comparison principle for integro-differential Hamilton–Jacobi–Bellman equations on domains with boundary</a>
+        <p class="au"><b>S. Della Corte</b>, F. Fuchs, R. C. Kraaij, M. Nendel</p>
+        <p class="ve"><span>arXiv:2512.04005</span><a href="https://arxiv.org/pdf/2512.04005">PDF</a></p>
+      </div></li>
+      <li class="pub"><span class="yr">2024</span><div>
+        <a class="ti" href="https://arxiv.org/abs/2407.12602">Existence of viscosity solutions for Hamilton–Jacobi equations via Lyapunov control</a>
+        <p class="au"><b>S. Della Corte</b>, R. C. Kraaij</p>
+        <p class="ve"><span>arXiv:2407.12602</span><a href="https://arxiv.org/pdf/2407.12602">PDF</a></p>
+      </div></li>
+      <li class="pub"><span class="yr">2023</span><div>
+        <a class="ti" href="https://arxiv.org/abs/2310.05659">Well-posedness of a Hamilton–Jacobi–Bellman equation in the strong coupling regime</a>
+        <p class="au"><b>S. Della Corte</b>, R. C. Kraaij</p>
+        <p class="ve"><span>arXiv:2310.05659</span><a href="https://arxiv.org/pdf/2310.05659">PDF</a></p>
+      </div></li>
+    </ol>
+
+    <h4>Theses</h4>
+    <ol>
+      <li class="pub"><span class="yr">2025</span><div>
+        <a class="ti" href="https://repository.tudelft.nl/record/uuid:e0bd7657-3d84-445d-a850-7726d1f71bbe">From PDEs to Probability: Hamilton–Jacobi equations and Large Deviations</a>
+        <p class="au">PhD thesis, Delft University of Technology. Promotor F. H. J. Redig, copromotor R. C. Kraaij</p>
+        <p class="ve"><a href="https://pure.tudelft.nl/ws/portalfiles/portal/260739680/thesis_dellacorte_copy.pdf">PDF</a><a href="https://repository.tudelft.nl/record/uuid:e0bd7657-3d84-445d-a850-7726d1f71bbe">Repository</a></p>
+      </div></li>
+      <li class="pub"><span class="yr">2020</span><div>
+        <a class="ti" href="https://drive.google.com/file/d/1Ay-EeuMTB7mOYwju3QsvvvnYAQ9zdQwV/view?usp=drive_link">The modified Mullins–Sekerka flow: nonlinear stability results</a>
+        <p class="au">MSc thesis, University of Naples Federico II</p>
+        <p class="ve"><a href="https://drive.google.com/file/d/1Ay-EeuMTB7mOYwju3QsvvvnYAQ9zdQwV/view?usp=drive_link">PDF</a></p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <ol class="cv">
+      <li><span class="y">Lecturer</span><div class="crs"><span>Applied and Industrial Mathematics Seminar</span><span>Stochastic Simulation</span><span>Statistical Computing with R</span><span>Stochastic Operations Research</span></div></li>
+      <li><span class="y">Co-lecturer</span><div class="crs"><span>Essentials for Data Science</span></div></li>
+      <li><span class="y">Teaching assistant</span><div class="crs"><span>Introduction to Probability <em>(four editions)</em></span><span>Introduction to Probability and Statistics</span><span>Calculus</span><span>Differential Equations and Linear Algebra</span></div></li>
+      <li><span class="y">Supervision</span><div class="crs"><span>Co-supervision of two Master’s theses, one completed and one ongoing</span></div></li>
+    </ol>
+  </section>
+
+  <section id="cv">
+    <h2>Curriculum vitae</h2>
+    <h4>Appointments</h4>
+    <ol class="cv">
+      <li><span class="y">Jan 2026 – now</span><div><span class="w">Assistant Professor (fixed-term)</span><span class="i">Mathematical Institute, Leiden University</span></div></li>
+      <li><span class="y">Jul 2025 – Jan 2026</span><div><span class="w">Postdoctoral researcher</span><span class="i">Delft University of Technology. Machine-learning methods for stochastic decision problems in finance, with A. Papapantoleon</span></div></li>
+      <li><span class="y">Nov 2021 – Feb 2025</span><div><span class="w">PhD researcher</span><span class="i">Delft University of Technology. Well-posedness of Hamilton–Jacobi equations with applications to large deviations for Markov processes, with R. C. Kraaij</span></div></li>
+    </ol>
+    <h4>Education</h4>
+    <ol class="cv">
+      <li><span class="y">2025</span><div><span class="w">PhD in Mathematics</span><span class="i">Delft University of Technology, awarded 11 November 2025. Thesis: <i>From PDEs to Probability: Hamilton–Jacobi Equations and Large Deviations</i></span></div></li>
+      <li><span class="y">2020</span><div><span class="w">MSc in Mathematics, 110/110 cum laude</span><span class="i">University of Naples Federico II. Thesis: <i>The modified Mullins–Sekerka flow: nonlinear stability results</i></span></div></li>
+      <li><span class="y">2018</span><div><span class="w">BSc in Mathematics, 110/110 cum laude</span><span class="i">University of Naples Federico II. Thesis: <i>The Dirichlet problem for the Poisson equation: existence results in Hölder spaces</i></span></div></li>
+    </ol>
+    <p class="more"><a data-cv href="CV_Della_Corte.pdf" target="_blank" rel="noopener">Full curriculum vitae (PDF)</a><span class="dlmsg" role="status"></span></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="con">
+      <div>
+        <h3>Office</h3>
+        <p>Mathematical Institute<br>Leiden University<br>Gorlaeus Building, Einsteinweg 55<br>2333 CC Leiden, the Netherlands</p>
+      </div>
+      <div>
+        <h3>Email</h3>
+        <ul>
+          <li><a href="mailto:s.della.corte@math.leidenuniv.nl">s.della.corte@math.leidenuniv.nl</a></li>
+          <li><a href="mailto:s.dellacorte@tudelft.nl">s.dellacorte@tudelft.nl</a></li>
+          <li><a href="mailto:se.dellacorte@gmail.com">se.dellacorte@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Serena Della Corte</span><span>Last updated December 2026</span></footer>
+</main>
+</div>
+
+<script>
+{
+  // highlight the current section in the contents list
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  secs.forEach(s => s && spy.observe(s));
+}
+
+{
+  // CV links: a plain link where the page is hosted normally; inside the Claude viewer, offer the file as a download
+  const cvLinks = [...document.querySelectorAll('a[data-cv]')];
+  const msg = document.querySelector('.dlmsg');
+  let dl = null, cvBlob = null;
+  const getBlob = () => cvBlob ? Promise.resolve(cvBlob) :
+    fetch(cvLinks[0].getAttribute('href')).then(r => { if (!r.ok) throw new Error('fetch'); return r.blob(); }).then(b => (cvBlob = b));
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(d => { dl = d; if (d) getBlob().catch(() => {}); }).catch(() => {});
+  }
+  const say = t => { if (msg) msg.textContent = t; };
+  cvLinks.forEach(a => a.addEventListener('click', async e => {
+    if (!dl) return;
+    e.preventDefault();
+    try {
+      const data = await getBlob();
+      await dl.save({filename: 'CV_Della_Corte.pdf', data});
+      say('');
+    } catch (err) {
+      const c = err && err.code;
+      if (c === 'declined') return;
+      if (c === 'rate_limited') { say('Please try again in a moment.'); return; }
+      if (c === 'host_unavailable') { say('Open this page in a browser to download the CV.'); return; }
+      say('The CV could not be downloaded here.');
+    }
+  }));
+}
+</script>
+</body>
+</html>
